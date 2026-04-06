@@ -1,10 +1,11 @@
 import { TextInput, StyleSheet, TextInputProps } from "react-native";
 
-export default function Input(props: TextInputProps) {
+export default function Input({placeholder,...rest}: TextInputProps) {
     return (
         <TextInput
-            placeholder={props.placeholder}
+            placeholder={placeholder}
             style={styles.input}
+            {...rest}
         />
     );
 }
