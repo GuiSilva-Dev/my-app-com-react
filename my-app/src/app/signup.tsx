@@ -1,26 +1,43 @@
-import { Text, View, StyleSheet, Image, ScrollView, KeyboardAvoidingView, Platform } from "react-native";
+import { Text, View, StyleSheet, Image, ScrollView, KeyboardAvoidingView, Platform, Alert } from "react-native";
 import Input from "@/components/input";
 import { Button } from "@/components/button";
 import { Link } from "expo-router";
+import { useState } from "react";
 
 export default function Signup() {
+
+    const [name, setName] = useState("");
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [confirmPassword, setConfirmPassword] = useState("");
+
+    function handleSignup() {
+        if (!name.trim() || !email.trim() || !password.trim() || !confirmPassword.trim()) {
+            Alert.alert("Cadastro", "Preencha todos os campos");
+        } else if (password !== confirmPassword) {
+            Alert.alert("Cadastro", "As senhas não coincidem");
+        } else {
+            Alert.alert("Cadastro", "Cadastrado com sucesso");
+        }
+    }
+
     return (
         //Componente pai
-        <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.select({ ios: "padding", android: "height" })}>
-            <ScrollView contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+        <KeyboardAvoidingView style={{ flex: 1, backgroundColor: "#000000" }} behavior={Platform.select({ ios: "padding", android: "height" })}>
+            <ScrollView contentContainerStyle={{ flexGrow: 1, backgroundColor: "#000000" }} style={{ backgroundColor: "#000000" }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
                 <View style={styles.container}>
                     <Image
-                        source={require("@/assets/img2.png")}
+                        source={require("@/assets/Tela-de-cadastro.png")}
                         style={styles.illustration} />
 
-                    <Text style={styles.title}>Cadastrar</Text>
+                    <Text style={styles.title}>Cadastro</Text>
                     <Text style={styles.subtitle}>Crie sua conta com email e senha</Text>
                     <View style={styles.form}>
-                        <Input placeholder="Nome completo" />
-                        <Input placeholder="Email" keyboardType="email-address" />
-                        <Input placeholder="Senha" secureTextEntry />
-                        <Input placeholder="Confirmar senha" secureTextEntry />
-                        <Button label="Cadastrar" />
+                        <Input placeholder="Nome completo" onChangeText={setName} />
+                        <Input placeholder="Email" keyboardType="email-address" onChangeText={setEmail} />
+                        <Input placeholder="Senha" secureTextEntry onChangeText={setPassword} />
+                        <Input placeholder="Confirmar senha" secureTextEntry onChangeText={setConfirmPassword} />
+                        <Button label="Cadastrar" onPress={handleSignup} />
                     </View>
                     <View>
                         <Text style={styles.footer}>Já tem uma conta?{"   "}
@@ -37,28 +54,31 @@ export default function Signup() {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
+        backgroundColor: "#000000",
         padding: 32,
-        backgroundColor: "#fdfdfd"
+        paddingBottom: 40,
     },
     illustration: {
-        width: "100%",
-        height: 330,
+        width: "150%",
+        marginLeft: -50,
+        height: 280,
         resizeMode: "contain",
-        marginTop: 0,
+        marginTop: -25,
+        marginBottom: 20,
     },
     title: {
         fontSize: 32,
         fontWeight: "bold",
-        color: "#000",
+        color: "#2264fdff",
         textAlign: "center",
         marginTop: 0,
     },
     subtitle: {
         fontSize: 16,
-        color: "#000",
+        color: "#ffffffff",
         textAlign: "center",
         marginTop: 16,
-        fontWeight: 500,
+        fontWeight: "500",
     },
     form: {
         marginTop: 20,
@@ -66,9 +86,9 @@ const styles = StyleSheet.create({
     footer: {
         marginTop: 25,
         fontSize: 16,
-        color: "#000",
+        color: "#ffffffff",
         textAlign: "center",
-        fontWeight: 500,
+        fontWeight: "500",
     },
     link: {
         color: "#0542d1ff",

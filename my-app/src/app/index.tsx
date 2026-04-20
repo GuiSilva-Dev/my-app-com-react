@@ -9,6 +9,7 @@ export default function App() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
+
     function handleLogin() {
         //Alert.alert("Login", "Realizado com sucesso");
         if (!email.trim() || !password.trim()) {
@@ -18,18 +19,20 @@ export default function App() {
         }
 
         console.log(email, password);
+
+
     }
 
     return (
         //Componente pai
-        <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.select({ ios: "padding", android: "height" })}>
-            <ScrollView contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+        <KeyboardAvoidingView style={{ flexGrow: 1, backgroundColor: "#000000" }} behavior={Platform.select({ ios: "padding", android: "height" })}>
+            <ScrollView contentContainerStyle={{ flex: 1 }} style={{ backgroundColor: "#000000" }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
                 <View style={styles.container}>
                     <Image
-                        source={require("@/assets/img1.png")}
+                        source={require("@/assets/Tela-de-login.png")}
                         style={styles.illustration} />
 
-                    <Text style={styles.title}>Entrar no FitLife Pro</Text>
+                    <Text style={styles.title}>Entrar no <Text style={styles.titleSpan}>FitPro</Text></Text>
                     <Text style={styles.subtitle}>Acesse sua conta com email e senha</Text>
                     <View style={styles.form}>
                         <Input placeholder="Email"
@@ -54,41 +57,50 @@ export default function App() {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        padding: 32,
-        backgroundColor: "#fdfdfd"
+        padding: 0,
+        backgroundColor: "#000000ff"
+
     },
     illustration: {
-        width: "100%",
-        height: 330,
+        width: "150%",
+        height: "40%",
         resizeMode: "contain",
-        marginTop: 62,
+        marginTop: 20,
+        marginBottom: 20,
+        alignSelf: "center",
     },
     title: {
         fontSize: 32,
         fontWeight: "bold",
-        color: "#000",
+        color: "#ffffffff",
         textAlign: "center",
         marginTop: 32,
     },
+    titleSpan: {
+        color: "#2264fdff",
+        fontWeight: "bold",
+    },
     subtitle: {
         fontSize: 16,
-        color: "#000",
+        color: "#ffffffff",
         textAlign: "center",
         marginTop: 16,
-        fontWeight: 500,
+        fontWeight: "500",
     },
     form: {
         marginTop: 20,
+        width: "80%",
+        alignSelf: "center",
     },
     footer: {
         marginTop: 25,
         fontSize: 16,
-        color: "#000",
+        color: "#ffffffff",
         textAlign: "center",
-        fontWeight: 500,
+        fontWeight: "500",
     },
     link: {
-        color: "#0542d1ff",
+        color: "#2264fdff",
         fontWeight: "bold",
     }
 
