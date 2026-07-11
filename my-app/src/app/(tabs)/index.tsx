@@ -33,7 +33,7 @@ export default function HomeScreen() {
   const unreadCount = NOTIFICATIONS.filter(n => !readIds.has(n.id)).length;
   const selectedHistoryCategory = categories.find(cat => cat.slug === selectedHistoryCategorySlug) || null;
   const selectedHistoryEntries = history
-    .filter(h => h.category === selectedHistoryCategorySlug)
+    .filter(h => h.category === selectedHistoryCategorySlug) 
     .sort((a, b) => b.date.localeCompare(a.date));
 
   const filteredExercises = useFilteredExercises(exercises, {
