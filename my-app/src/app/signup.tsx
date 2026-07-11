@@ -1,10 +1,13 @@
-import { Text, View, StyleSheet, Image, ScrollView, KeyboardAvoidingView, Platform, Alert } from "react-native";
+import { Text, View, StyleSheet, Image, ScrollView, KeyboardAvoidingView, Platform, Alert, useWindowDimensions } from "react-native";
 import Input from "@/components/input";
 import { Button } from "@/components/button";
 import { Link } from "expo-router";
 import { useState } from "react";
 
+const CONTAINER_PADDING = 32;
+
 export default function Signup() {
+    const { width } = useWindowDimensions();
 
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
@@ -28,7 +31,7 @@ export default function Signup() {
                 <View style={styles.container}>
                     <Image
                         source={require("@/assets/Tela-de-cadastro.png")}
-                        style={styles.illustration} />
+                        style={[styles.illustration, { width, marginLeft: -CONTAINER_PADDING }]} />
 
                     <Text style={styles.title}>Cadastro</Text>
                     <Text style={styles.subtitle}>Crie sua conta com email e senha</Text>
@@ -55,15 +58,13 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: "#000000",
-        padding: 32,
+        padding: CONTAINER_PADDING,
         paddingBottom: 40,
     },
     illustration: {
-        width: "150%",
-        marginLeft: -50,
-        height: 280,
-        resizeMode: "contain",
-        marginTop: -25,
+        height: 240,
+        resizeMode: "cover",
+        marginTop: 0,
         marginBottom: 20,
     },
     title: {

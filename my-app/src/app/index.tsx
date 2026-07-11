@@ -1,25 +1,31 @@
 import { Text, View, StyleSheet, Image, ScrollView, KeyboardAvoidingView, Platform, Alert } from "react-native";
 import Input from "@/components/input";
 import { Button } from "@/components/button";
-import { Link } from "expo-router";///rotas
+import { Link, useRouter } from "expo-router";///rotas
 import { useState } from "react";
 
 export default function App() {
-
+    const router = useRouter();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
+
+    
 
     function handleLogin() {
         //Alert.alert("Login", "Realizado com sucesso");
         if (!email.trim() || !password.trim()) {
             Alert.alert("Login", "Email ou senha incorretos");
         } else {
-            Alert.alert("Bem-vindo", `Login com ${email}`);
+            Alert.alert("Bem-vindo", `Login com ${email}`, [
+                {
+                    text: "OK",
+                    onPress: () => router.replace("/(tabs)" as any)
+                }
+            ]);
         }
 
         console.log(email, password);
-
 
     }
 

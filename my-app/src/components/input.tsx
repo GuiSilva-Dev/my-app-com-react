@@ -8,37 +8,37 @@ export default function Input({ placeholder, secureTextEntry, ...rest }: TextInp
 
     // Estado que controla se a senha está visível ou oculta
     // Começa como true (senha oculta) quando secureTextEntry é passado
-    const [isPasswordHidden, setIsPasswordHidden] = useState(true);
+        const [isPasswordHidden, setIsPasswordHidden] = useState(true);
 
-    return (
-        // View container que envolve o input e o botão do olhinho
-        <View style={styles.container}>
-            <TextInput
-                placeholder={placeholder}
-                style={styles.input}
-                // Se secureTextEntry foi passado, usa o estado para controlar visibilidade
-                // Se não foi passado (input normal), não esconde nada
-                secureTextEntry={secureTextEntry ? isPasswordHidden : false}
-                {...rest}
-            />
+        return (
+            // View container que envolve o input e o botão do olhinho
+            <View style={styles.container}>
+                <TextInput
+                    placeholder={placeholder}
+                    style={styles.input}
+                    // Se secureTextEntry foi passado, usa o estado para controlar visibilidade
+                    // Se não foi passado (input normal), não esconde nada
+                    secureTextEntry={secureTextEntry ? isPasswordHidden : false}
+                    {...rest}
+                />
 
-            {/* Só mostra o botão de olhinho se for um campo de senha */}
-            {secureTextEntry && (
-                <TouchableOpacity
-                    style={styles.eyeButton}
-                    // Ao pressionar, inverte o estado: visível <-> oculta
-                    onPress={() => setIsPasswordHidden(!isPasswordHidden)}
-                >
-                    {/* Troca o ícone: olho aberto (visível) ou olho fechado (oculta) */}
-                    <Ionicons
-                        name={isPasswordHidden ? "eye-off" : "eye"}
-                        size={22}
-                        color="#999"
-                    />
-                </TouchableOpacity>
-            )}
-        </View>
-    );
+                {/* Só mostra o botão de olhinho se for um campo de senha */}
+                {secureTextEntry && (
+                    <TouchableOpacity
+                        style={styles.eyeButton}
+                        // Ao pressionar, inverte o estado: visível <-> oculta
+                        onPress={() => setIsPasswordHidden(!isPasswordHidden)}
+                    >
+                        {/* Troca o ícone: olho aberto (visível) ou olho fechado (oculta) */}
+                        <Ionicons
+                            name={isPasswordHidden ? "eye-off" : "eye"}
+                            size={22}
+                            color="#999"
+                        />
+                    </TouchableOpacity>
+                )}
+            </View>
+        );
 }
 
 const styles = StyleSheet.create({

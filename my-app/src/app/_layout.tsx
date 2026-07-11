@@ -10,7 +10,7 @@ export default function Layout() {
                 headerTintColor: "#fff",
                 headerTitle: "Voltar",
             }} />
+            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         </Stack>
     );
 }
-
